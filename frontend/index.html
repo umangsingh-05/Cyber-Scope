@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberScope – DNS &amp; WHOIS Intelligence Chatbot</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#home"><img src="assets/logo.svg" alt="" width="28" height="28"><b>Cyber<span>Scope</span></b></a>
+    <nav aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#status" id="status-link"><i id="status-dot" class="dot"></i>System Status</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="workspace">
+      <div class="panel chat">
+        <div class="panel-head">
+          <h1>DNS &amp; WHOIS Intelligence Chatbot</h1>
+          <button type="button" id="clear-btn" class="btn ghost">Clear chat</button>
+        </div>
+        <div id="messages" class="messages" role="log" aria-live="polite"></div>
+        <div id="loading" class="loading" hidden><i class="spinner"></i>Fetching information…</div>
+        <div class="quick">
+          <button type="button" class="btn chip" data-action="DNS lookup">DNS Lookup</button>
+          <button type="button" class="btn chip" data-action="WHOIS lookup">WHOIS Lookup</button>
+          <button type="button" class="btn chip" data-action="IP address">IP Address</button>
+          <button type="button" class="btn chip" data-action="MX records">MX Records</button>
+          <button type="button" class="btn chip" data-action="NS records">NS Records</button>
+          <button type="button" class="btn chip" data-action="Security overview">Security Overview</button>
+        </div>
+        <form id="chat-form" class="composer" novalidate>
+          <input id="chat-input" type="text" maxlength="500" autocomplete="off" spellcheck="false"
+                 placeholder="Enter a domain or ask a question…" aria-label="Chat message">
+          <button type="submit" id="send-btn" class="btn primary">Send</button>
+        </form>
+      </div>
+
+      <div class="panel dashboard">
+        <div class="panel-head">
+          <h2>Results Dashboard</h2>
+          <div class="actions">
+            <button type="button" id="copy-btn" class="btn ghost" disabled>Copy results</button>
+            <button type="button" id="export-btn" class="btn ghost" disabled>Export JSON</button>
+          </div>
+        </div>
+        <div id="results" class="cards"></div>
+      </div>
+    </section>
+
+    <section id="about" class="panel info">
+      <h2>About</h2>
+      <p>CyberScope is a rule-based chatbot that retrieves publicly available DNS and WHOIS data.
+         It uses no external AI service, and it performs no port scanning or intrusive testing.
+         Its observations are basic configuration checks, not a security audit.</p>
+    </section>
+
+    <section id="features" class="panel info">
+      <h2>Features</h2>
+      <ul>
+        <li>A, AAAA, MX, NS, TXT, CAA and SOA lookups</li>
+        <li>Registrar, dates and domain status from WHOIS</li>
+        <li>SPF, DMARC, CAA, MX and nameserver observations</li>
+        <li>Follow-up questions within a session</li>
+        <li>Plain-language record explanations</li>
+        <li>Copy results or export them as JSON</li>
+      </ul>
+    </section>
+
+    <section id="status" class="panel info">
+      <h2>System Status</h2>
+      <p id="status-text">Checking backend…</p>
+      <button type="button" id="status-btn" class="btn ghost">Check again</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
